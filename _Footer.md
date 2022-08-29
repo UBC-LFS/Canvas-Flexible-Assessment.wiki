@@ -1,1 +1,0 @@
-The Flexible Assessment approach is based on research done by Candice Rideout that you can read here. Please contact [it@landfood.ubc.ca](mailto:%20it@landfood.ubc.ca) for more information.

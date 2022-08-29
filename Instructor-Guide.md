@@ -1,5 +1,10 @@
 Welcome to Flexible Assessment - the application that allows students to choose how their final grades will be weighted within ranges defined by the instructor!
 
+Launch this tool from within your Canvas course.
+
+![image](https://user-images.githubusercontent.com/104871224/187315495-d38f6b24-606b-4134-afb9-5631a95828fb.png)
+
+
 ## Steps to use this tool
 
 1. ### Setup
@@ -7,6 +12,8 @@ Welcome to Flexible Assessment - the application that allows students to choose 
    2. For each assessment you will have to add the _default_, _minimum_ and _maximum_ weights you will accept.
    3. Add _open_ and _close_ dates for when students can enter their desired percentages.
    4. Clicking Save completes the setup. You can view the assessments and availability dates under **Assessments**.
+![image](https://user-images.githubusercontent.com/104871224/187315413-091a99a1-0bc2-4eb2-905d-658bbfea89da.png)
+
 2. ### Review
    1. Your students enter their desired percentages and comments that you can review on the **Percentages** page as the term progresses.
    2. Students who do not enter desired percentages will use the default values.

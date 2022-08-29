@@ -17,6 +17,8 @@ Launch this tool from within your Canvas course.
 2. ### Review
    1. Your students enter their desired percentages and comments that you can review on the **Percentages** page as the term progresses.
    2. Students who do not enter desired percentages will use the default values.
+![image](https://user-images.githubusercontent.com/104871224/187318333-74446151-0c56-440c-b2e4-808e5d92aaa2.png)
+
 3. ### Final Grades
    1. Go to Assignments on Canvas and create your Assignment Groups (e.g. Assignments, Quizzes, Midterm, etc.) and within Canvas add the graded assessments to their respective groups if you haven't done so already.
    2. On Canvas go to _Grades > Settings > Advanced_ and check _Allow final grade override_. This allows the app to upload the recalculated grades to Canvas.

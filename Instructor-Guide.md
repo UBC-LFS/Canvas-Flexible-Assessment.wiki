@@ -12,21 +12,30 @@ Launch this tool from within your Canvas course.
    2. For each assessment you will have to add the _default_, _minimum_ and _maximum_ weights you will accept.
    3. Add _open_ and _close_ dates for when students can enter their desired percentages.
    4. Clicking Save completes the setup. You can view the assessments and availability dates under **Assessments**.
+
 ![image](https://user-images.githubusercontent.com/104871224/187315413-091a99a1-0bc2-4eb2-905d-658bbfea89da.png)
 
 2. ### Review
    1. Your students enter their desired percentages and comments that you can review on the **Percentages** page as the term progresses.
    2. Students who do not enter desired percentages will use the default values.
+
 ![image](https://user-images.githubusercontent.com/104871224/187318333-74446151-0c56-440c-b2e4-808e5d92aaa2.png)
 
 3. ### Final Grades
    1. Go to Assignments on Canvas and create your Assignment Groups (e.g. Assignments, Quizzes, Midterm, etc.) and within Canvas add the graded assessments to their respective groups if you haven't done so already.
+
 ![image](https://user-images.githubusercontent.com/104871224/187494314-91ed39fb-3792-4178-82c7-92f42c25d82b.png)
+
    2. On Canvas go to _Grades > Settings > Advanced_ and check _Allow final grade override_. This allows the app to upload the recalculated grades to Canvas.
+
 ![image](https://user-images.githubusercontent.com/104871224/187494408-e82612e4-24d3-4f23-b830-47f324345eca.png)
+
    3. After all assessments have been graded, go to the **Final Grades** page and match your Assignment Groups on Canvas to your assessments in the app. This informs the app which assessments are being graded.
+
 ![image](https://user-images.githubusercontent.com/104871224/187494166-4fe9e6c2-e7b5-4be3-83ec-a302db090587.png)
+
    4. You can view a summary of final grades for the students and submit these grades to Canvas and/or export it as a CSV.
+
 ![image](https://user-images.githubusercontent.com/104871224/187495358-bbc888fb-070e-48e9-8687-e7fc6ea3ae22.png)
 
 The Flexible Assessment approach is based on research done by Candice Rideout that you can read here. Please contact [it@landfood.ubc.ca](mailto:%20it@landfood.ubc.ca) for more information.

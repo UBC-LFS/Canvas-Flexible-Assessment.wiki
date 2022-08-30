@@ -1,3 +1,3 @@
 - [[Home]]
-- [[Installing Canvas Flexible Assessment]]
 - [[Instructor Guide]]
+- [[Installing Canvas Flexible Assessment]]

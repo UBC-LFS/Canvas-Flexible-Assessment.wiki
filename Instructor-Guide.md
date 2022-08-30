@@ -23,13 +23,10 @@ Launch this tool from within your Canvas course.
 
 3. ### Final Grades
    1. Go to Assignments on Canvas and create your Assignment Groups (e.g. Assignments, Quizzes, Midterm, etc.) and within Canvas add the graded assessments to their respective groups if you haven't done so already.
-
 ![image](https://user-images.githubusercontent.com/104871224/187494314-91ed39fb-3792-4178-82c7-92f42c25d82b.png)
    2. On Canvas go to _Grades > Settings > Advanced_ and check _Allow final grade override_. This allows the app to upload the recalculated grades to Canvas.
-
 ![image](https://user-images.githubusercontent.com/104871224/187494408-e82612e4-24d3-4f23-b830-47f324345eca.png)
    3. After all assessments have been graded, go to the **Final Grades** page and match your Assignment Groups on Canvas to your assessments in the app. This informs the app which assessments are being graded.
-
 ![image](https://user-images.githubusercontent.com/104871224/187494166-4fe9e6c2-e7b5-4be3-83ec-a302db090587.png)
    4. You can view a summary of final grades for the students and submit these grades to Canvas and/or export it as a CSV.
 

@@ -1,4 +1,4 @@
-Welcome to the Canvas-Flexible-Assessment wiki!
+Welcome to the Flexible Assessment wiki!
 
 This project is an LTI integration for Canvas that allows students to decide how their final grades will be weighted (also known as Flexible Assessment). It does the following:
 - Allows the instructor to set guidelines (e.g. default, min, and max weights) for each assessment

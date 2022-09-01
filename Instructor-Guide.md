@@ -35,4 +35,4 @@ Launch this tool from within your Canvas course.
 
 ![image](https://user-images.githubusercontent.com/104871224/187495358-bbc888fb-070e-48e9-8687-e7fc6ea3ae22.png)
 
-The Flexible Assessment approach is based on research done by Candice Rideout that you can read here. Please contact [it@landfood.ubc.ca](mailto:%20it@landfood.ubc.ca) for more information.
+The Flexible Assessment approach is based on research done by Candice Rideout that you can read [here](https://doi.org/10.1080/02602938.2017.1294144). Please contact [it@landfood.ubc.ca](mailto:%20it@landfood.ubc.ca) for more information.

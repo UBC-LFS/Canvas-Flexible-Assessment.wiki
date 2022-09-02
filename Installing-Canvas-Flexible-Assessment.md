@@ -61,6 +61,10 @@ INTERNAL_IP= # Remove line if not being used
 ```
 ## Canvas Setup
 
+We generate LTI and API keys to add the application to Canvas. The LTI key is used for the purposes of registering the app within Canvas and the API key is used for OAuth 2.0 flow providing the Instructor's token to get course data such as assignment groups, and to retrieve/submit student grades.
+
+The keys can be generated from *Admin>Developer Keys*
+
 - Creating developer LTI Key
    1. Change method to *Paste JSON*.
    2. Set Key Name: `Flexible Assessment LTI Key` and Redirect URIs: `https://<django_server>/launch/`

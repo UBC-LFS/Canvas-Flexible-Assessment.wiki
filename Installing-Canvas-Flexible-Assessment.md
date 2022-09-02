@@ -79,9 +79,9 @@ The keys can be generated from *Admin>Developer Keys*
 ![image](https://user-images.githubusercontent.com/104871224/188204705-7e214337-5b17-476c-9749-54e3633b3116.png)
 
 - Creating developer LTI Key
-   1. Change method to *Paste JSON*.
+   1. Change method to *Paste JSON* (Recommended since *Manual Entry* does not have all fields). 
    2. Set Key Name: `Flexible Assessment LTI Key` and Redirect URIs: `https://<django_server>/launch/`
-   3. Add JSON config below, change `<django_server>` to the domain of the app and `<JWK>` to the generated JWK json.
+   3. Add JSON config below, change `<django_server>` to the domain of the app and `<JWK>` to the generated JWK json. The custom fields allows the app to recognise the user that has launched the app.
       ```
         {
             "title": "Flexible Assessment",
@@ -147,6 +147,8 @@ These are used to encrypt the Canvas OAuth 2.0 access tokens
 Two long binary strings show up e.g. (b'23fva4-3187dagjf=sdf0-8973u2rel=', b'3291afiu=ahdw5783d231-ja9008aq=')
 ```
 Add the strings within quotations to `.env` as `ENCRYPT_SALT` and `ENCRYPT_PASSWORD`
+
+## Generating JWK
 
 ## mod_wsgi and Apache Setup
 

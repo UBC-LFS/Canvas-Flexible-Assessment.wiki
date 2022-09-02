@@ -29,6 +29,8 @@ postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_a
 ```
 
 ## Configurations
+
+There are two parts to configuring the application. We will make a `configs/` directory with the following structure.
 ```
 configs
 ├── flexible_assessment.json
@@ -36,6 +38,7 @@ configs
 ├── public.jwk.json
 └── public.key
 ```
+Within this `flexible_assessment.json` is used for launching the LTI app, `private.key`, `public.key`, and `public.jwk.json` are used by Canvas to verify the application.
 ```
 ~$ cd Canvas-Flexible-Assessment/flexible_assessment
 ~/../flexible_assessment$ mkdir log configs
@@ -57,27 +60,36 @@ configs
         }]
 }
 ```
-Add public and private key file within configs, make jwk for public.jwk.json
+Add RSA public and private key file to `configs/` and [generate a JWK](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/wiki/Installing-Canvas-Flexible-Assessment#generating-jwks) for `public.jwk.json`.
 
 ```
 ~/Canvas-Flexible-Assessment$ cp .env.example .env
+~/Canvas-Flexible-Assessment$ nano .env
 ```
 ```
+# Database and user credentials
 DB_NAME="flexible_assessment_db"
 DB_USERNAME="flexible_assessment_user"
-DB_PASSWORD=
+DB_PASSWORD=<password>
+
+# Default settings for database
 DB_HOST="localhost"
 DB_PORT=""
+
 DJANGO_SECRET_KEY=
 
-# Canvas configurations (see 
+# Canvas configurations (see Canvas Setup below)
 CANVAS_OAUTH_CLIENT_ID=
 CANVAS_OAUTH_CLIENT_SECRET=""
 CANVAS_DOMAIN="https://canvas.example.com"
+
+# Used to create hashes (see Generating Hash Salt and Password below)
 ENCRYPT_SALT=""
 ENCRYPT_PASSWORD=""
-INTERNAL_IP= # Remove line if not being used
+
+INTERNAL_IP= # Remove line from .env if not being used
 ```
+
 ## Canvas Setup
 
 We generate LTI and API keys to add the application to Canvas. The LTI key is used for the purposes of registering the app within Canvas and the API key is used for OAuth 2.0 flow providing the Instructor's token to get course data such as assignment groups, and to retrieve/submit student grades.
@@ -152,7 +164,7 @@ The keys can be generated from *Admin>Developer Keys*
 
     4. From *Developer Keys*, copy the *Client ID* and *Secret Key* (click Show Key) under details for the API key and add this to `CANVAS_OAUTH_CLIENT_ID` and `CANVAS_OAUTH_CLIENT_SECRET` respectively in the `.env` config file.
 
-## Generating hash salt and password for encryption
+## Generating Hash Salt and Password
 These are used to encrypt the Canvas OAuth 2.0 access tokens
 ```
 ~$ python
@@ -164,7 +176,7 @@ Two long binary strings show up e.g. (b'23fva4-3187dagjf=sdf0-8973u2rel=', b'329
 ```
 Add the strings within quotations to `.env` as `ENCRYPT_SALT` and `ENCRYPT_PASSWORD`
 
-## Generating JWK
+## Generating JWKs
 
 ## mod_wsgi and Apache Setup
 

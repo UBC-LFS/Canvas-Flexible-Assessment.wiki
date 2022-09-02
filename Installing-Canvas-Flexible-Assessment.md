@@ -30,7 +30,11 @@ postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_a
 
 ## Configurations
 
-There are two parts to configuring the application. We will make a `configs/` directory with the following structure.
+There are two parts to configuring the application (LTI and environment).
+
+### LTI Configuration
+
+We will make a `configs/` directory with the following structure.
 ```
 configs
 ├── flexible_assessment.json
@@ -60,14 +64,19 @@ Within this `flexible_assessment.json` is used for launching the LTI app, `priva
         }]
 }
 ```
-Add RSA public and private key file to `configs/` and [generate a JWK](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/wiki/Installing-Canvas-Flexible-Assessment#generating-jwks) for `public.jwk.json`.
+Add RSA public and private key files to `configs/` and [generate a JWK](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/wiki/Installing-Canvas-Flexible-Assessment#generating-jwks) to add to `public.jwk.json`.
 
+For values of `<client_id>` and `<deployment_id>` see [Canvas Setup](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/wiki/Installing-Canvas-Flexible-Assessment#canvas-setup).
+
+### Environment Configuration
+
+Copy the environment example file as below.
 ```
 ~/Canvas-Flexible-Assessment$ cp .env.example .env
 ~/Canvas-Flexible-Assessment$ nano .env
 ```
 ```
-# Database and user credentials
+# Database and user credentials (from Database Setup)
 DB_NAME="flexible_assessment_db"
 DB_USERNAME="flexible_assessment_user"
 DB_PASSWORD=<password>
@@ -87,7 +96,8 @@ CANVAS_DOMAIN="https://canvas.example.com"
 ENCRYPT_SALT=""
 ENCRYPT_PASSWORD=""
 
-INTERNAL_IP= # Remove line from .env if not being used
+# Marks internal IPs if application is running on a server, remove line if not being used
+INTERNAL_IP=
 ```
 
 ## Canvas Setup
@@ -149,20 +159,20 @@ The keys can be generated from *Admin>Developer Keys*
     ![image](https://user-images.githubusercontent.com/104871224/188208995-eee36167-5016-4be9-b250-fcd3455e548f.png)
 
 - Deploying the app
-    1. From *Developer Keys*, copy the *Client ID* under details for the LTI key.
+    1. From *Developer Keys*, copy the *Client ID* under details for the LTI key. Add this to `<client_id>` in the `flexible_assessment.json` config file.
 
     ![image](https://user-images.githubusercontent.com/104871224/188210053-7b427025-4ca1-4150-81ab-cab9e2e2f6ec.png)
 
     2. Go to *Settings>Apps* and add an app with Configuration Type *By Client ID*. Paste the LTI Client ID and Submit.
 
     ![image](https://user-images.githubusercontent.com/104871224/188209875-826c8f6e-a7e2-4f0a-a37a-f3f7091abfd7.png)
-
-    3. Get the *Deployment ID* from the Flexible Assessment app dropdown on the same page and add this to the `<client_id>` in the `flexible_assessment.json` config file.
-
     ![image](https://user-images.githubusercontent.com/104871224/188207248-0acfae46-ed53-4b35-ac23-95f7b9b0ce1f.png)
+
+    3. Get the *Deployment ID* from the Flexible Assessment app dropdown on the same page and add this to `<deployment_id>` in `flexible_assessment.json`.
+
     ![image](https://user-images.githubusercontent.com/104871224/188207324-fa2400c6-496a-4773-bc44-702c9ffc5bb3.png)
 
-    4. From *Developer Keys*, copy the *Client ID* and *Secret Key* (click Show Key) under details for the API key and add this to `CANVAS_OAUTH_CLIENT_ID` and `CANVAS_OAUTH_CLIENT_SECRET` respectively in the `.env` config file.
+    4. From *Developer Keys*, copy the *Client ID* and *Secret Key* (click Show Key) under details for the API key and set `CANVAS_OAUTH_CLIENT_ID` and `CANVAS_OAUTH_CLIENT_SECRET` to these respectively in the `.env` config file.
 
 ## Generating Hash Salt and Password
 These are used to encrypt the Canvas OAuth 2.0 access tokens

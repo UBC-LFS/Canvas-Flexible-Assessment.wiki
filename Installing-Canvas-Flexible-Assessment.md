@@ -1,16 +1,24 @@
+Developer installation guide for the Flexible Assessment application.
+
+Install required packages
 ```
-$ sudo apt update
-$ sudo apt install python3-pip python3-dev libpq-dev postgresql postgresql-contrib
+$ sudo apt-get update
+$ sudo apt-get install python3-pip python3-dev libpq-dev postgresql postgresql-contrib apache2 apache2-dev
 ```
+Clone GitHub repository 
 ```
 $ git clone https://github.com/UBC-LFS/Canvas-Flexible-Assessment.git
 ```
+This guide makes use of [Anaconda](https://www.anaconda.com/products/distribution) for Python environments. The application can also be setup using `virtualenv`.
 ```
 ~$ cd Canvas-Flexible-Assessment
 ~/Canvas-Flexible-Assessment$ conda create -n django_env python=3.9
 ~/Canvas-Flexible-Assessment$ conda activate django_env
 ~/Canvas-Flexible-Assessment$ pip install -r requirements.txt
 ```
+## Database Setup
+
+We use a PostgreSQL database for the Django application.
 ```
 $ sudo -u postgres psql
 ```
@@ -19,9 +27,12 @@ postgres=# CREATE DATABASE flexible_assessment_db;
 postgres=# CREATE USER flexible_assessment_user WITH PASSWORD <password>;
 postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_assessment_user;
 ```
+
+## Configurations
 ```
 ~$ cd Canvas-Flexible-Assessment/flexible_assessment
 ~/../flexible_assessment$ mkdir log configs
+~/../flexible_assessment$ python manage.py collectstatic
 ~/../flexible_assessment$ nano configs/flexible_assessment.json
 ```
 ```
@@ -136,4 +147,68 @@ These are used to encrypt the Canvas OAuth 2.0 access tokens
 Two long binary strings show up e.g. (b'23fva4-3187dagjf=sdf0-8973u2rel=', b'3291afiu=ahdw5783d231-ja9008aq=')
 ```
 Add the strings within quotations to `.env` as `ENCRYPT_SALT` and `ENCRYPT_PASSWORD`
+
+## mod_wsgi and Apache Setup
+
+We use mod_wsgi and Apache to deliver the application over secure. This is required as Canvas will only launch LTI apps over https.
+
+### mod_wsgi
+mod_wsgi needs to be configured with your specific python version
+```
+~$ wget https://github.com/GrahamDumpleton/mod_wsgi/archive/refs/tags/4.9.3.tar.gz
+~$ tar xvfz 4.9.3.tar.gz
+~$ cd mod_wsgi-4.9.3
+
+~/mod_wsgi-4.9.3$ ./configure --with-python=<python_path>
+~/mod_wsgi-4.9.3$ sudo make
+~/mod_wsgi-4.9.3$ sudo make install
+```
+To get `<python_path>`
+```
+~$ conda activate django_env
+~$ whereis python
+python: <python_path>
+```
+### Apache
+Enable ssl module and create a Virtual Host configuration
+```
+~$ a2enmod ssl
+~$ nano /etc/apache2/sites-available/flexible-assessment.conf
+```
+```
+<VirtualHost *:443>
+    ServerName flexible-assessment.com
+    DocumentRoot /<path_to_project>/Canvas-Flexible-Assessment
+
+    Alias /static /<path_to_project>/Canvas-Flexible-Assessment/flexible_assessment/static
+    <Directory /<path_to_project>/Canvas-Flexible-Assessment/flexible_assessment/static>
+        Options All
+        AllowOverride All
+        Require all granted
+    </Directory>
+    <Directory /<path_to_project>/Canvas-Flexible-Assessment/flexible_assessment>
+        <Files wsgi.py>
+            Options All
+            AllowOverride All
+            Require all granted
+        </Files>
+    </Directory>
+
+    WSGIDaemonProcess Canvas-Flexible-Assessment python-path=/<path_to_project>/Canvas-Flexible-Assessment/flexible_assessment python-home=/<path_to_env>/anaconda3/envs/django_env/
+    WSGIProcessGroup Canvas-Flexible-Assessment
+    WSGIScriptAlias / /<path_to_project>/Canvas-Flexible-Assessment/flexible_assessment/flexible_assessment/wsgi.py process-group=Canvas-Flexible-Assessment
+
+    SSLEngine on
+    SSLCertificateFile <path_to_certificate>
+    SSLCertificateKeyFile <path_to_key>
+
+    ErrorLog /var/log/apache2/flexible_assessment_errors.log
+    CustomLog /var/log/apache2/flexible_assessment_access.log combined
+</VirtualHost>
+```
+Make sure to modify `<path_to_project>`, `<path_to_env>`, `<path_to_certificate>`, and `<path_to_key>`. Enable the site and reload Apache.
+```
+~$ a2ensite flexible-assessment
+~$ systemctl reload apache2
+```
 

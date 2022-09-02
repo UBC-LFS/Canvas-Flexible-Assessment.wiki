@@ -96,7 +96,7 @@ CANVAS_DOMAIN="https://canvas.example.com"
 ENCRYPT_SALT=""
 ENCRYPT_PASSWORD=""
 
-# Marks internal IPs if application is running on a server, remove line if not being used
+# Marks internal IP if application is running on a server, remove line if not being used
 INTERNAL_IP=
 ```
 

@@ -1,5 +1,7 @@
 Developer installation guide for the Flexible Assessment application.
 
+The application is built on the [Django](https://www.djangoproject.com/) with a [PostgreSQL](https://www.postgresql.org/) backend ([psycopg2](https://www.psycopg.org/)) and web services provided by [mod_wsgi](https://github.com/GrahamDumpleton/mod_wsgi) and [Apache](https://httpd.apache.org/).
+
 Install required packages
 ```
 $ sudo apt-get update
@@ -18,7 +20,7 @@ This guide makes use of [Anaconda](https://www.anaconda.com/products/distributio
 ```
 ## Database Setup
 
-We use a PostgreSQL database for the Django application.
+Setup PostgreSQL database for the Django application.
 ```
 $ sudo -u postgres psql
 ```
@@ -43,6 +45,8 @@ configs
 └── public.key
 ```
 Within this `flexible_assessment.json` is used for launching the LTI app, `private.key`, `public.key`, and `public.jwk.json` are used by Canvas to verify the application.
+
+Creating `log` and `configs` directories as well as collecting static files.
 ```
 ~$ cd Canvas-Flexible-Assessment/flexible_assessment
 ~/../flexible_assessment$ mkdir log configs
@@ -174,6 +178,8 @@ The keys can be generated from *Admin>Developer Keys*
 
     4. From *Developer Keys*, copy the *Client ID* and *Secret Key* (click Show Key) under details for the API key and set `CANVAS_OAUTH_CLIENT_ID` and `CANVAS_OAUTH_CLIENT_SECRET` to these respectively in the `.env` config file.
 
+**Note:** When testing on a local installation of Canvas LMS, `<django_server>` can be set to `localhost:443` or `127.0.0.1:443`
+
 ## Generating Hash Salt and Password
 These are used to encrypt the Canvas OAuth 2.0 access tokens
 ```
@@ -192,8 +198,10 @@ Add the strings within quotations to `.env` as `ENCRYPT_SALT` and `ENCRYPT_PASSW
 
 We use mod_wsgi and Apache to deliver the application over secure. This is required as Canvas will only launch LTI apps over https.
 
+mod_wsgi is a WSGI interface for Python web applications and Apache provides the web server for the content.
+
 ### mod_wsgi
-mod_wsgi needs to be configured with your specific python version
+mod_wsgi needs to be configured with your specific Python version.
 ```
 ~$ wget https://github.com/GrahamDumpleton/mod_wsgi/archive/refs/tags/4.9.3.tar.gz
 ~$ tar xvfz 4.9.3.tar.gz

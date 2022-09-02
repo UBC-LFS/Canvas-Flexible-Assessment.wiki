@@ -21,12 +21,8 @@ postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_a
 ```
 ```
 ~$ cd Canvas-Flexible-Assessment/flexible_assessment
-```
-```
-~/Canvas-Flexible-Assessment/flexible_assessment$ mkdir log configs
-```
-```
-~/Canvas-Flexible-Assessment/flexible_assessment$ nano configs/flexible_assessment.json
+~/../flexible_assessment$ mkdir log configs
+~/../flexible_assessment$ nano configs/flexible_assessment.json
 ```
 ```
 {
@@ -43,3 +39,98 @@ postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_a
         }]
 }
 ```
+Add public and private key file within configs, make jwk for public.jwk.json
+
+```
+~/Canvas-Flexible-Assessment$ cp .env.example .env
+```
+```
+DB_NAME="flexible_assessment_db"
+DB_USERNAME="flexible_assessment_user"
+DB_PASSWORD=
+DB_HOST="localhost"
+DB_PORT=""
+DJANGO_SECRET_KEY=
+CANVAS_OAUTH_CLIENT_ID=10000000000007
+CANVAS_OAUTH_CLIENT_SECRET=""
+CANVAS_DOMAIN="https://canvas.example.com"
+
+ENCRYPT_SALT=""
+ENCRYPT_PASSWORD=""
+INTERNAL_IP= # Remove line if not being used
+```
+## Canvas Setup
+
+- Creating developer LTI Key
+   1. Change method to *Paste JSON*.
+   2. Set Key Name: `Flexible Assessment LTI Key` and Redirect URIs: `https://<django_server>/launch/`
+   3. Add JSON config below, change `<django_server>` to the domain of the app and `<JWK>` to the generated JWK json.
+      ```
+        {
+            "title": "Flexible Assessment",
+            "scopes": [
+                "https://purl.imsglobal.org/spec/lti-nrps/scope/contextmembership.readonly"
+            ],
+            "extensions": [
+                {
+                    "platform": "canvas.instructure.com",
+                    "settings": {
+                        "platform": "canvas.instructure.com",
+                        "placements": [
+                            {
+                                "placement": "course_navigation",
+                                "display_type": "full_width_in_context",
+                                "message_type": "LtiResourceLinkRequest",
+                                "target_link_uri": "https://<django_server>/launch/"
+                            }
+                        ]
+                    },
+                    "privacy_level": "anonymous"
+                }
+            ],
+            "public_jwk": <JWK>,
+            "description": "Flexible assessment app",
+            "custom_fields": {
+                "role": "$Canvas.membership.roles",
+                "user_id": "$Canvas.user.id",
+                "login_id": "$Canvas.user.loginId",
+                "course_id": "$Canvas.course.id",
+                "course_name": "$Canvas.course.name",
+                "user_display_name": "$Person.name.display"
+            },
+            "target_link_uri": "https://<django_server>/launch/",
+            "oidc_initiation_url": "https://<django_server>/login/"
+        }
+        ```
+
+- Creating the developer API Key
+    1. Set Key Name: `Flexible Assessment API Key`, Redirect URIs and Redirect URIs (Legacy): `https://<django_server>/oauth/oauth-callback/`. Change `<django_server>` accordingly.
+    2. Set toggle for *Enforce Scopes* off as the app makes use of the GraphQL endpoint which is not scoped yet by Canvas.
+
+- Deploying the app
+    1. From *Developer Keys*, copy the *Client ID* under details for the LTI key/
+    2. Go to *Settings>Apps* and add an app with Configuration Type *By Client ID*. Paste the LTI Client ID and Submit.
+    3. Get the *Deployment ID* from the Flexible Assessment app dropdown on the same page and add this to the `<client_id>` in the `flexible_assessment.json` config file.
+    4. From *Developer Keys*, copy the *Client ID* and *Secret Key* (click Show Key) under details for the API key and add this to `CANVAS_OAUTH_CLIENT_ID` and `CANVAS_OAUTH_CLIENT_SECRET` respectively in the `.env` config file.
+
+![image](https://user-images.githubusercontent.com/104871224/188204705-7e214337-5b17-476c-9749-54e3633b3116.png)
+![image](https://user-images.githubusercontent.com/104871224/188208714-883e8187-61ea-4de9-a635-d2f9da70c98d.png)
+![image](https://user-images.githubusercontent.com/104871224/188208995-eee36167-5016-4be9-b250-fcd3455e548f.png)
+![image](https://user-images.githubusercontent.com/104871224/188210053-7b427025-4ca1-4150-81ab-cab9e2e2f6ec.png)
+
+![image](https://user-images.githubusercontent.com/104871224/188209875-826c8f6e-a7e2-4f0a-a37a-f3f7091abfd7.png)
+![image](https://user-images.githubusercontent.com/104871224/188207248-0acfae46-ed53-4b35-ac23-95f7b9b0ce1f.png)
+![image](https://user-images.githubusercontent.com/104871224/188207324-fa2400c6-496a-4773-bc44-702c9ffc5bb3.png)
+
+## Generating hash salt and password for encryption
+These are used to encrypt the Canvas OAuth 2.0 access tokens
+```
+~$ python
+>>> from cryptography.fernet import Fernet
+>>> salt = Fernet.generate_key()
+>>> password = Fernet.generate_key()
+>>> salt, password
+Two long binary strings show up e.g. (b'23fva4-3187dagjf=sdf0-8973u2rel=', b'3291afiu=ahdw5783d231-ja9008aq=')
+```
+Add the strings within quotations to `.env` as `ENCRYPT_SALT` and `ENCRYPT_PASSWORD`
+

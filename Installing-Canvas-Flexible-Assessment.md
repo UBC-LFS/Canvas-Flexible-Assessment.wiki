@@ -29,6 +29,12 @@ postgres=# CREATE DATABASE flexible_assessment_db;
 postgres=# CREATE USER flexible_assessment_user WITH PASSWORD <password>;
 postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_assessment_user;
 ```
+Migrate the database
+```
+~$ cd Canvas-Flexible-Assessment/flexible_assessment
+~/../flexible_assessment$ python manage.py makemigrations
+~/../flexible_assessment$ python manage.py migrate
+```
 
 ## Configurations
 

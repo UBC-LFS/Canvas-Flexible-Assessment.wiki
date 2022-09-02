@@ -20,7 +20,7 @@ This guide makes use of [Anaconda](https://www.anaconda.com/products/distributio
 ```
 ## Database Setup
 
-Setup PostgreSQL database for the Django application.
+Setup PostgreSQL database for the Django application. This database holds tables on for Users, Courses, Assessments, etc. related to the application.
 ```
 $ sudo -u postgres psql
 ```

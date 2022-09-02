@@ -65,6 +65,8 @@ We generate LTI and API keys to add the application to Canvas. The LTI key is us
 
 The keys can be generated from *Admin>Developer Keys*
 
+![image](https://user-images.githubusercontent.com/104871224/188204705-7e214337-5b17-476c-9749-54e3633b3116.png)
+
 - Creating developer LTI Key
    1. Change method to *Paste JSON*.
    2. Set Key Name: `Flexible Assessment LTI Key` and Redirect URIs: `https://<django_server>/launch/`
@@ -105,26 +107,23 @@ The keys can be generated from *Admin>Developer Keys*
             "target_link_uri": "https://<django_server>/launch/",
             "oidc_initiation_url": "https://<django_server>/login/"
         }
-        ```
+      ```
+      ![image](https://user-images.githubusercontent.com/104871224/188208714-883e8187-61ea-4de9-a635-d2f9da70c98d.png)
 
 - Creating the developer API Key
     1. Set Key Name: `Flexible Assessment API Key`, Redirect URIs and Redirect URIs (Legacy): `https://<django_server>/oauth/oauth-callback/`. Change `<django_server>` accordingly.
     2. Set toggle for *Enforce Scopes* off as the app makes use of the GraphQL endpoint which is not scoped yet by Canvas.
+    ![image](https://user-images.githubusercontent.com/104871224/188208995-eee36167-5016-4be9-b250-fcd3455e548f.png)
 
 - Deploying the app
-    1. From *Developer Keys*, copy the *Client ID* under details for the LTI key/
+    1. From *Developer Keys*, copy the *Client ID* under details for the LTI key.
+    ![image](https://user-images.githubusercontent.com/104871224/188210053-7b427025-4ca1-4150-81ab-cab9e2e2f6ec.png)
     2. Go to *Settings>Apps* and add an app with Configuration Type *By Client ID*. Paste the LTI Client ID and Submit.
+    ![image](https://user-images.githubusercontent.com/104871224/188209875-826c8f6e-a7e2-4f0a-a37a-f3f7091abfd7.png)
     3. Get the *Deployment ID* from the Flexible Assessment app dropdown on the same page and add this to the `<client_id>` in the `flexible_assessment.json` config file.
+    ![image](https://user-images.githubusercontent.com/104871224/188207248-0acfae46-ed53-4b35-ac23-95f7b9b0ce1f.png)
+    ![image](https://user-images.githubusercontent.com/104871224/188207324-fa2400c6-496a-4773-bc44-702c9ffc5bb3.png)
     4. From *Developer Keys*, copy the *Client ID* and *Secret Key* (click Show Key) under details for the API key and add this to `CANVAS_OAUTH_CLIENT_ID` and `CANVAS_OAUTH_CLIENT_SECRET` respectively in the `.env` config file.
-
-![image](https://user-images.githubusercontent.com/104871224/188204705-7e214337-5b17-476c-9749-54e3633b3116.png)
-![image](https://user-images.githubusercontent.com/104871224/188208714-883e8187-61ea-4de9-a635-d2f9da70c98d.png)
-![image](https://user-images.githubusercontent.com/104871224/188208995-eee36167-5016-4be9-b250-fcd3455e548f.png)
-![image](https://user-images.githubusercontent.com/104871224/188210053-7b427025-4ca1-4150-81ab-cab9e2e2f6ec.png)
-
-![image](https://user-images.githubusercontent.com/104871224/188209875-826c8f6e-a7e2-4f0a-a37a-f3f7091abfd7.png)
-![image](https://user-images.githubusercontent.com/104871224/188207248-0acfae46-ed53-4b35-ac23-95f7b9b0ce1f.png)
-![image](https://user-images.githubusercontent.com/104871224/188207324-fa2400c6-496a-4773-bc44-702c9ffc5bb3.png)
 
 ## Generating hash salt and password for encryption
 These are used to encrypt the Canvas OAuth 2.0 access tokens

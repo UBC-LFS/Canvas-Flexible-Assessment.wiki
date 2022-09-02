@@ -30,6 +30,13 @@ postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_a
 
 ## Configurations
 ```
+configs
+├── flexible_assessment.json
+├── private.key
+├── public.jwk.json
+└── public.key
+```
+```
 ~$ cd Canvas-Flexible-Assessment/flexible_assessment
 ~/../flexible_assessment$ mkdir log configs
 ~/../flexible_assessment$ python manage.py collectstatic
@@ -44,8 +51,8 @@ postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_a
         "auth_token_url": "https://<canvas_domain>/login/oauth2/token",
         "key_set_url": "https://<canvas_domain>/api/lti/security/jwks",
         "key_set": null,
-        "private_key_file": "<private_key>.key",
-        "public_key_file": "<public_key>.key",
+        "private_key_file": "private.key",
+        "public_key_file": "public.key",
         "deployment_ids": ["<deployment_id>"]
         }]
 }
@@ -62,10 +69,11 @@ DB_PASSWORD=
 DB_HOST="localhost"
 DB_PORT=""
 DJANGO_SECRET_KEY=
-CANVAS_OAUTH_CLIENT_ID=10000000000007
+
+# Canvas configurations (see 
+CANVAS_OAUTH_CLIENT_ID=
 CANVAS_OAUTH_CLIENT_SECRET=""
 CANVAS_DOMAIN="https://canvas.example.com"
-
 ENCRYPT_SALT=""
 ENCRYPT_PASSWORD=""
 INTERNAL_IP= # Remove line if not being used

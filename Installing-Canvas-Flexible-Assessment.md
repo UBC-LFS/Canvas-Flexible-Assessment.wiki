@@ -164,7 +164,7 @@ The keys can be generated from *Admin>Developer Keys*
 
 - Creating the developer API Key
     1. Set Key Name: `Flexible Assessment API Key`, Redirect URIs and Redirect URIs (Legacy): `https://<django_server>/oauth/oauth-callback/`. Change `<django_server>` accordingly.
-    2. Set toggle for *Enforce Scopes* off as the app makes use of the GraphQL endpoint which is not scoped yet by Canvas.
+    2. Set toggle for *Enforce Scopes* off. _**(Application uses GraphQL endpoint which is not scoped yet by Canvas)**_
 
     ![image](https://user-images.githubusercontent.com/104871224/188208995-eee36167-5016-4be9-b250-fcd3455e548f.png)
 
@@ -266,3 +266,17 @@ Make sure to modify `<path_to_project>`, `<path_to_env>`, `<path_to_certificate>
 ~$ systemctl reload apache2
 ```
 
+## Troubleshooting
+
+To run the Django application without Apache, we can make use of `runserver_plus` from the `django-extensions` library.
+
+Install dependencies
+```
+~$ pip install django-extensions==3.1.5 Werkzeug==2.1.2 pyOpenSSL==22.0.0
+```
+Then run the following command
+```
+~/../flexible_assessment$ python manage.py runserver_plus --key-file <path_to_key> --cert-file <path_to_certificate> --keep-meta-shutdown <django_server>
+```
+
+This method should not be used in production but it may be useful for simple testing.

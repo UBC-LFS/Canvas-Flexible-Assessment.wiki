@@ -199,6 +199,22 @@ Two long binary strings show up e.g. (b'23fva4-3187dagjf=sdf0-8973u2rel=', b'329
 Add the strings within quotations to `.env` as `ENCRYPT_SALT` and `ENCRYPT_PASSWORD`
 
 ## Generating JWKs
+These are used to verify the LTI application
+```
+~$ python
+>>> form jwcrypto.jwk import JWK
+>>> key = JWK.generate(kty='RSA', size=2048, alg='RS256', use='sig', kid=<random_string>)
+>>> key.export_public()
+{
+    "alg": "RS256",
+    "e": "AQAB",
+    "kid": <random_string>,
+    "kty": "RSA",
+    "n": ...,
+    "use": "sig"
+}
+```
+Add this to `public.jwk.json` under `configs/`
 
 ## mod_wsgi and Apache Setup
 

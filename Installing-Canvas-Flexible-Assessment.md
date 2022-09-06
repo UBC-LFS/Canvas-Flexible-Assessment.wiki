@@ -184,7 +184,7 @@ The keys can be generated from *Admin>Developer Keys*
 
     4. From *Developer Keys*, copy the *Client ID* and *Secret Key* (click Show Key) under details for the API key and set `CANVAS_OAUTH_CLIENT_ID` and `CANVAS_OAUTH_CLIENT_SECRET` to these respectively in the `.env` config file.
 
-**Note:** When testing on a local installation of Canvas LMS, `<django_server>` can be set to `localhost:443` or `127.0.0.1:443`
+**Note:** When testing on a local installation of Canvas LMS, `<django_server>` can be set to `localhost:443` or `127.0.0.1:443`. This app has been tested on `stable/2022-06-22` branch of [Canvas LMS](https://github.com/instructure/canvas-lms). For instructions on how to setup Canvas locally see [Installing Canvas](https://github.com/instructure/canvas-lms/wiki/Installing-Canvas).
 
 ## Generating Hash Salt and Password
 These are used to encrypt the Canvas OAuth 2.0 access tokens

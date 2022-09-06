@@ -202,7 +202,7 @@ Add the strings within quotations to `.env` as `ENCRYPT_SALT` and `ENCRYPT_PASSW
 These are used to verify the LTI application
 ```
 ~$ python
->>> form jwcrypto.jwk import JWK
+>>> from jwcrypto.jwk import JWK
 >>> key = JWK.generate(kty='RSA', size=2048, alg='RS256', use='sig', kid=<random_string>)
 >>> key.export_public()
 {

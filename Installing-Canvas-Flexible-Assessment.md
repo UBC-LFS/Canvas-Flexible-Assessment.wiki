@@ -266,7 +266,10 @@ Make sure to modify `<path_to_project>`, `<path_to_env>`, `<path_to_certificate>
 ~$ a2ensite flexible-assessment
 ~$ systemctl reload apache2
 ```
-**Note:** You may have to change the group ownership of the project to `www-data` to avoid permission errors
+
+If you are running a local installation of *Canvas LMS* on port 443 already, assign the Flexible Assessment app a different Virtual Host port and ensure Apache is listening on the port within `ports.conf`.
+
+**Note:** You may have to change the group ownership of the project to `www-data` to avoid permission errors.
 
 ## Troubleshooting
 

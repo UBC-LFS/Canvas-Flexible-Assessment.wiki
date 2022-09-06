@@ -265,6 +265,7 @@ Make sure to modify `<path_to_project>`, `<path_to_env>`, `<path_to_certificate>
 ~$ a2ensite flexible-assessment
 ~$ systemctl reload apache2
 ```
+**Note:** You may have to change the group ownership of the project to `www-data` to avoid permission errors
 
 ## Troubleshooting
 

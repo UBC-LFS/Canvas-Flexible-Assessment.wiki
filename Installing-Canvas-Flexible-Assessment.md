@@ -268,6 +268,15 @@ Make sure to modify `<path_to_project>`, `<path_to_env>`, `<path_to_certificate>
 
 ## Troubleshooting
 
+### WSGI Module not loading
+
+You may need the appropriate header files and static library for your Python environment. You can install the Python 3.9 headers as such
+```
+~$ sudo apt-get install libpython3.9-dev
+```
+
+### Running without Apache
+
 To run the Django application without Apache, we can make use of `runserver_plus` from the `django-extensions` library.
 
 Install dependencies

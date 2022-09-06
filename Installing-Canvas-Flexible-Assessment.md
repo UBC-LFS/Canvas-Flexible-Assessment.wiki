@@ -230,6 +230,7 @@ Enable ssl module and create a Virtual Host configuration
 ~$ nano /etc/apache2/sites-available/flexible-assessment.conf
 ```
 ```
+LoadModule wsgi_module /usr/lib/apache2/modules/mod_wsgi.so
 <VirtualHost *:443>
     ServerName flexible-assessment.com
     DocumentRoot /<path_to_project>/Canvas-Flexible-Assessment

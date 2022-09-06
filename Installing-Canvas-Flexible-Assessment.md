@@ -309,6 +309,14 @@ You may need the appropriate header files and static library for your Python env
 ~$ sudo apt-get install libpython3.9-dev
 ```
 
+### CA Bundle not in Apache environment
+
+You may have to add the path to your CA bundle for Apache depending on your environment.
+```
+~$ sudo nano /etc/apache2/envvars
+```
+Append `export REQUESTS_CA_BUNDLE=<path_to_bundle>` to the file.
+
 ### Running without Apache
 
 To run the Django application without Apache, we can make use of `runserver_plus` from the `django-extensions` library.

@@ -268,7 +268,7 @@ Make sure to modify `<path_to_project>`, `<path_to_env>`, `<path_to_certificate>
 
 ## Troubleshooting
 
-### WSGI Module not loading
+### WSGI Module not loading in Apache
 
 You may need the appropriate header files and static library for your Python environment. You can install the Python 3.9 headers as such
 ```

@@ -289,6 +289,19 @@ If you are running a local installation of *Canvas LMS* on port 443 already, ass
 
 ## Troubleshooting
 
+### Creating a superuser
+
+The primary id of a user is their Canvas user id so when creating a superuser we cannot use positive non-zero integers for the id. Furthermore, the Role of the superuser is set to 1 for Admin.
+```
+~/../flexible_assessment$ python manage.py createsuperuser
+User id: 0
+Login id: <login_id>
+Display name: <display_name>
+Role: 1
+Password: 
+Password (again):
+```
+
 ### WSGI Module not loading in Apache
 
 You may need the appropriate header files and static library for your Python environment. You can install the Python 3.9 headers as such

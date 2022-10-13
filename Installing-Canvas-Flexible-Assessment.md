@@ -150,7 +150,7 @@ The keys can be generated from *Admin>Developer Keys*
             "custom_fields": {
                 "role": "$Canvas.membership.roles",
                 "user_id": "$Canvas.user.id",
-                "login_id": "$Canvas.user.loginId",
+                "login_id": "$Canvas.user.sisSourceId",
                 "course_id": "$Canvas.course.id",
                 "course_name": "$Canvas.course.name",
                 "user_display_name": "$Person.name.display"

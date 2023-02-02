@@ -138,6 +138,8 @@ The keys can be generated from *Admin>Developer Keys*
                                 "placement": "course_navigation",
                                 "display_type": "full_width_in_context",
                                 "message_type": "LtiResourceLinkRequest",
+                                "windowTarget": "_blank",
+                                "default": "disabled", 
                                 "target_link_uri": "https://<django_server>/launch/"
                             }
                         ]

@@ -338,15 +338,16 @@ This method should not be used in production but it may be useful for simple tes
 Make sure postgresql is activated by running ```sudo service postgresql start```. Also make sure inside settings.py you change ``` SECURE_SSL_REDIRECT = True``` to ```SECURE_SSL_REDIRECT = False``` while testing.
 
 ### Running tests
-To run all the tests use the command ``` python manage.py test ```. To run specific tests you can specify the directory. Such as to only run a specific functional test you can add ```  python manage.py test functional_tests.test_instructor_view ```. Similarly to run the tests for instructors you can use the command ``` python manage.py test instructor.tests ```
+To run all the tests use the command ``` python manage.py test ```. However, some of these tests are slow and some are used to view pages. To exclude tests tagged as 'slow', use the command ``` python manage.py test --exclude-tag=slow ```. You can also use the command ``` python manage.py test --tag=view ``` to only run view tests. To run specific tests you can specify the directory. Such as to only run a specific functional test you can add ```  python manage.py test functional_tests.test_instructor_view ```. Similarly to run the tests for instructors you can use the command ``` python manage.py test instructor.tests ```
 
 ### Writing tests
 Functional tests: This uses selenium webdriver to view the pages. To get past the initial login authentication we use the code ``` self.client.force_login(user) ``` from django. Then we can retrieve the session id cookie ``` session_id = self.client.session.session_key ``` and add the cookie to the webdriver ``` self.browser.add_cookie({'name': 'sessionid', 'value': session_id}) ```. You can use functional tests to automate the testing of user interactions with the web page and/or use ``` time.sleep() ``` so you can keep the page open for you to interact with.
 
-Unit tests: Some pages include calls to the Canvas api and therefore you must have the client keys and Canvas set up in order to test the full functionality. However, if we are just trying to test the functionality of our program around the Canvas api then we can mock the Canvas api to return dummy data. To do this you can use unittest.mock such as ``` from unittest.mock import patch ```. Then you decorate the testing function like this example: 
+Unit tests: Some pages include calls to the Canvas api and therefore you must have the client keys and Canvas set up in order to test the full functionality. However, if we are just trying to test the functionality of our program around the Canvas api then we can mock the Canvas api to return dummy data. To do this you can use the custom decorator like this example:
 ```
-@patch("instructor.views.FlexCanvas", return_value=MockFlexCanvas)
-def test_final_grades_submit_url_invalid_for_students(self, mock_flex_canvas):
+    @tag('slow')
+    @mock_classes.use_mock_canvas()
+    def test_setup_course(self, mocked_flex_canvas_instance):
 ```
 Notice how we added mock_flex_canvas as a parameter in the test function. How this works is we targeted ``` FlexCanvas inside instructor.views ``` now whenever FlexCanvas is called inside instructor.views, it gets replaced by MockFlexCanvas which we can modify to return whatever we want. View the documentation here: https://docs.python.org/3/library/unittest.mock.html
 

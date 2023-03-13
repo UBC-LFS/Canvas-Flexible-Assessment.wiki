@@ -42,7 +42,7 @@ Welcome to Flexible Assessment - the application that allows students to choose 
 
    2. On Canvas go to _Grades > Settings > Advanced_ and check _Allow final grade override_. This allows the app to upload the recalculated grades to Canvas.
 
-![image](https://user-images.githubusercontent.com/122059045/224783912-1bb7d84e-d7e3-4bb4-bdf3-968da600f4ef.png)
+![image](https://user-images.githubusercontent.com/122059045/224784081-1214936b-31fc-476b-a974-bfd63eaf5ad2.png)
 
    3. After all assessments have been graded, go to the **Final Grades** page and match your Assignment Groups on Canvas to your assessments in the app. This informs the app which assessments are being graded.
 

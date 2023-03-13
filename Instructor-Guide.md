@@ -40,7 +40,7 @@ Welcome to Flexible Assessment - the application that allows students to choose 
 
 ![image](https://user-images.githubusercontent.com/104871224/187494314-91ed39fb-3792-4178-82c7-92f42c25d82b.png)
 
-   2. On Canvas go to _Grades > Settings > Advanced_ and check _Allow final grade override_. This allows the app to upload the recalculated grades to Canvas.
+   2. On Canvas go to _Grades (Gradebook) > Settings > Advanced_ and check _Allow final grade override_. This allows the app to upload the recalculated grades to Canvas.
 
 ![image](https://user-images.githubusercontent.com/122059045/224784081-1214936b-31fc-476b-a974-bfd63eaf5ad2.png)
 

@@ -23,12 +23,12 @@ Welcome to Flexible Assessment - the application that allows students to choose 
    3. For each assessment you will have to add the _default_, _minimum_ and _maximum_ weights you will accept.
    4. Add _open_ and _close_ dates for when students can enter their desired percentages.
    5. Clicking Save completes the setup. 
-   6. On the sidebar you will now see four tabs: **Home**, **Assessments**, **Percentages**, and **Final Grades**. You can view/edit your chosen assessments and availability dates under **Assessments**.
+   6. On the sidebar you will now see four tabs: **Home**, **Assessments**, **Student Choices**, and **Final Grades**. You can view/edit your chosen assessments and availability dates under **Assessments**.
 
 ![image](https://user-images.githubusercontent.com/104871224/187315413-091a99a1-0bc2-4eb2-905d-658bbfea89da.png)
 
 2. ### Review
-   1. Your students enter their desired percentages and comments that you can review on the **Percentages** page as the term progresses.
+   1. Your students enter their desired percentages and comments that you can review on the **Student Choices** page as the term progresses.
    2. Students who do not enter desired percentages will use the default values.
 
 ![image](https://user-images.githubusercontent.com/104871224/187318333-74446151-0c56-440c-b2e4-808e5d92aaa2.png)

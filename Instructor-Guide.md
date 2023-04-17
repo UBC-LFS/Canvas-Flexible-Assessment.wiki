@@ -25,7 +25,7 @@ Welcome to Flexible Assessment - the application that allows students to choose 
    5. Clicking Save completes the setup. 
    6. On the sidebar you will now see four tabs: **Home**, **Assessments**, **Student Choices**, and **Final Grades**. You can view/edit your chosen assessments and availability dates under **Assessments**.
 
-![image](https://user-images.githubusercontent.com/104871224/187315413-091a99a1-0bc2-4eb2-905d-658bbfea89da.png)
+![image](https://user-images.githubusercontent.com/122059045/232547817-0a95f22f-bc76-4284-8652-ca698d099873.png)
 
 2. ### Review
    1. Your students enter their desired percentages and comments that you can review on the **Student Choices** page as the term progresses.

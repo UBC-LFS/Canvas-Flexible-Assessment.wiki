@@ -31,7 +31,9 @@ This guide makes use of [Anaconda](https://www.anaconda.com/products/distributio
 ~/$ sudo apt install python3-venv
 ~/$ python3 -m venv venv
 ~/$ source venv/bin/activate
-~/Canvas-Flexible-Assessment$ pip install -r requirements.txt
+
+(venv) ~/$ cd Canvas-Flexible-Assessment
+(venv) ~/Canvas-Flexible-Assessment$ pip install -r requirements.txt
 ```
 
 ## Database Setup

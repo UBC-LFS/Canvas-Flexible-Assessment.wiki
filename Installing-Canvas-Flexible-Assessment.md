@@ -3,21 +3,37 @@ Developer installation guide for the Flexible Assessment application.
 The application is built on the [Django](https://www.djangoproject.com/) with a [PostgreSQL](https://www.postgresql.org/) backend ([psycopg2](https://www.psycopg.org/)) and web services provided by [mod_wsgi](https://github.com/GrahamDumpleton/mod_wsgi) and [Apache](https://httpd.apache.org/).
 
 Install required packages
+
 ```
 $ sudo apt-get update
 $ sudo apt-get install python3-pip python3-dev libpq-dev postgresql postgresql-contrib apache2 apache2-dev
 ```
+
 Clone GitHub repository 
+
 ```
 $ git clone https://github.com/UBC-LFS/Canvas-Flexible-Assessment.git
 ```
+
+##### Using Anaconda
 This guide makes use of [Anaconda](https://www.anaconda.com/products/distribution) for Python environments. The application can also be setup using `virtualenv`.
+
 ```
 ~$ cd Canvas-Flexible-Assessment
 ~/Canvas-Flexible-Assessment$ conda create -n django_env python=3.9
 ~/Canvas-Flexible-Assessment$ conda activate django_env
 ~/Canvas-Flexible-Assessment$ pip install -r requirements.txt
 ```
+
+##### Using the Python3 virtual environment
+
+```
+~/$ sudo apt install python3-venv
+~/$ python3 -m venv venv
+~/$ source venv/bin/activate
+~/Canvas-Flexible-Assessment$ pip install -r requirements.txt
+```
+
 ## Database Setup
 
 Setup PostgreSQL database for the Django application. This database holds tables for Users, Courses, Assessments, etc. related to the application.

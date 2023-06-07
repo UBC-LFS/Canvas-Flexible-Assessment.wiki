@@ -33,7 +33,7 @@ This guide makes use of [Anaconda](https://www.anaconda.com/products/distributio
 ~/$ source venv/bin/activate
 
 (venv) ~/$ cd Canvas-Flexible-Assessment
-(venv) ~/Canvas-Flexible-Assessment$ pip install -r requirements.txt
+(venv) ~/Canvas-Flexible-Assessment$ pip3 install -r requirements.txt
 ```
 
 ## Database Setup
@@ -44,15 +44,22 @@ $ sudo -u postgres psql
 ```
 ```
 postgres=# CREATE DATABASE flexible_assessment_db;
-postgres=# CREATE USER flexible_assessment_user WITH PASSWORD <password>;
+postgres=# CREATE USER flexible_assessment_user WITH encrypted PASSWORD <password>;
 postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_assessment_user;
 ```
 Migrate the database
 ```
 ~$ cd Canvas-Flexible-Assessment/flexible_assessment
-~/../flexible_assessment$ python manage.py makemigrations
 ~/../flexible_assessment$ python manage.py migrate
 ```
+
+### Static files
+Collecting static files.
+
+```
+~/../flexible_assessment$ python manage.py collectstatic --noinput
+```
+
 
 ## Configurations
 
@@ -61,6 +68,7 @@ There are two parts to configuring the application (LTI and environment).
 ### LTI Configuration
 
 We will make a `configs/` directory with the following structure.
+
 ```
 configs
 ├── flexible_assessment.json
@@ -68,15 +76,17 @@ configs
 ├── public.jwk.json
 └── public.key
 ```
+
 Within this `flexible_assessment.json` is used for launching the LTI app, `private.key`, `public.key`, and `public.jwk.json` are used by Canvas to verify the application.
 
-Creating `log` and `configs` directories as well as collecting static files.
+Creating `log` and `configs` directories.
+
 ```
 ~$ cd Canvas-Flexible-Assessment/flexible_assessment
 ~/../flexible_assessment$ mkdir log configs
-~/../flexible_assessment$ python manage.py collectstatic
 ~/../flexible_assessment$ nano configs/flexible_assessment.json
 ```
+
 ```
 {
     "https://canvas.instructure.com": [{
@@ -91,10 +101,66 @@ Creating `log` and `configs` directories as well as collecting static files.
         "deployment_ids": ["<deployment_id>"]
         }]
 }
+
 ```
 Add RSA public and private key files to `configs/` and [generate a JWK](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/wiki/Installing-Canvas-Flexible-Assessment#generating-jwks) to add to `public.jwk.json`.
 
 For values of `<client_id>` and `<deployment_id>` see [Canvas Setup](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/wiki/Installing-Canvas-Flexible-Assessment#canvas-setup).
+
+### How to create public.key and private.key files as well as a public.jwk.json file.
+
+```
+$ pip install pycryptodome jwcrypto
+```
+
+```python
+
+import json
+from Crypto.PublicKey import RSA
+from jwcrypto.jwk import JWK
+
+
+def get_private_key():
+    key = RSA.generate(4096)
+    f = open('private.key','wb')
+    f.write(key.export_key())
+    f.close()    
+
+def get_public_key():
+    key = RSA.generate(4096)
+    f = open('public.key','wb')
+    f.write(key.publickey().exportKey())
+    f.close()    
+
+def get_jwks():
+    """
+    # Don't add passphrase
+    $ ssh-keygen -t rsa -b 4096 -m PEM -f jwtRS256.key
+    
+    $ openssl rsa -in jwtRS256.key -pubout -outform PEM -out jwtRS256.key.pub
+    $ cat jwtRS256.key
+    $ cat jwtRS256.key.pub
+    """
+    
+    f = open("jwtRS256.key.pub", "r")
+    public_key = f.read()
+    f.close()
+    
+    jwk_obj = JWK.from_pem(public_key.encode('utf-8'))
+    public_jwk = json.loads(jwk_obj.export_public())
+    public_jwk['alg'] = 'RS256'
+    public_jwk['use'] = 'sig'
+    public_jwk_str = json.dumps(public_jwk)
+    print(public_jwk_str)
+    
+
+if __name__ == '__main__':
+    get_private_key()
+    get_public_key()
+    get_jwks()
+
+```
+
 
 ### Environment Configuration
 

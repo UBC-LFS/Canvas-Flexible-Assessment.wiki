@@ -13,4 +13,4 @@ This project is an LTI integration for Canvas that allows students to decide how
 - [[Instructor Guide]]
 - [[Installing Canvas Flexible Assessment]]
 ## 
-![image](https://user-images.githubusercontent.com/104871224/187316637-ca375d36-358f-4f01-8888-8a31ba11d5a9.png)
+![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/58615a73-cb86-417f-924c-c89736e52c8b)

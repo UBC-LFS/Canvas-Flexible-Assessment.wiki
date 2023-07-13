@@ -1,4 +1,4 @@
-Welcome to Flexible Assessment - the application that allows students to choose how their final grades will be weighted within ranges defined by the instructor!
+Welcome to Flexible Assessment - the application that allows students to choose how their final grades will be weighted within ranges defined by the instructor! This page contains instructions with images for the various steps to use Flexible Assessment in your course.
 
 ## Table of Contents
 * [Accessing Flexible Assessment](#accessing-flexible-assessment)

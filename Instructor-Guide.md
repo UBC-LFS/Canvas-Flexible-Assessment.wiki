@@ -1,5 +1,12 @@
 Welcome to Flexible Assessment - the application that allows students to choose how their final grades will be weighted within ranges defined by the instructor!
 
+## Table of Contents
+* [Accessing Flexible Assessment](#accessing-flexible-assessment)
+* [Steps to use this tool](#steps-to-use-this-tool)
+    * [Setup](#setup)
+    * [Review](#review)
+    * [Final Grades](#final-grades)
+
 ## Accessing Flexible Assessment
 1. Inside your Canvas course go to Settings > Navigation.
 

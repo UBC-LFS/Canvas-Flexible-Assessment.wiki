@@ -200,6 +200,7 @@ Copy the environment example file as below.
 ```
 ```
 # Database and user credentials (from Database Setup)
+DB_ENGINE="django.db.backends.postgresql"
 DB_NAME="flexible_assessment_db"
 DB_USERNAME="flexible_assessment_user"
 DB_PASSWORD=<password>

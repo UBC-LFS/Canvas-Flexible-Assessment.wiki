@@ -48,8 +48,8 @@ postgres=# CREATE USER flexible_assessment_user WITH encrypted PASSWORD '<passwo
 postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_assessment_user;
 
 # If you get database permission issues you can try the following. Be careful as this creates a superuser:
-$ sudo -u postgres createuser -s -i -d -r -l -w flexible_assessment_user 
-$ sudo -u postgres psql -c "ALTER ROLE flexible_assessment_user WITH PASSWORD '<password>';"
+$ sudo -u postgres createuser -s -i -d -r -l -w super_user 
+$ sudo -u postgres psql -c "ALTER ROLE super_user WITH PASSWORD '<password>';"
 ```
 Create `log/info.log`
 ```

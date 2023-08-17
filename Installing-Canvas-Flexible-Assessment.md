@@ -44,9 +44,19 @@ $ sudo -u postgres psql
 ```
 ```
 postgres=# CREATE DATABASE flexible_assessment_db;
-postgres=# CREATE USER flexible_assessment_user WITH encrypted PASSWORD <password>;
+postgres=# CREATE USER flexible_assessment_user WITH encrypted PASSWORD '<password>';
 postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_assessment_user;
+
+# If you get database permission issues you can try the following. Be careful as this creates a superuser:
+$ sudo -u postgres createuser -s -i -d -r -l -w flexible_assessment_user 
+$ sudo -u postgres psql -c "ALTER ROLE flexible_assessment_user WITH PASSWORD '<password>';"
 ```
+Create `log/info.log`
+```
+~/../flexible_assessment$ mkdir log
+~/../flexible_assessment$ touch log/info.log
+```
+
 Migrate the database
 ```
 ~$ cd Canvas-Flexible-Assessment/flexible_assessment
@@ -79,11 +89,11 @@ configs
 
 Within this `flexible_assessment.json` is used for launching the LTI app, `private.key`, `public.key`, and `public.jwk.json` are used by Canvas to verify the application.
 
-Creating `log` and `configs` directories.
+Creating `configs` directory.
 
 ```
 ~$ cd Canvas-Flexible-Assessment/flexible_assessment
-~/../flexible_assessment$ mkdir log configs
+~/../flexible_assessment$ mkdir configs
 ~/../flexible_assessment$ nano configs/flexible_assessment.json
 ```
 

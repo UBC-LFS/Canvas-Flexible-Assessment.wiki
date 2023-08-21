@@ -2,6 +2,17 @@ Developer installation guide for the Flexible Assessment application.
 
 The application is built on the [Django](https://www.djangoproject.com/) with a [PostgreSQL](https://www.postgresql.org/) backend ([psycopg2](https://www.psycopg.org/)) and web services provided by [mod_wsgi](https://github.com/GrahamDumpleton/mod_wsgi) and [Apache](https://httpd.apache.org/).
 
+## Table of Contents
+- [Installation](#installation)
+- [Database Setup](#database-setup)
+- [Configurations](#configurations)
+- [Canvas Setup](#canvas-setup)
+- [mod_wsgi and Apache Setup](#mod_wsgi-and-apache-setup)
+- [Troubleshooting](#troubleshooting)
+- [Testing](#testing)
+
+## Installation
+
 Install required packages
 
 ```

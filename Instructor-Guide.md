@@ -25,8 +25,8 @@ Welcome to Flexible Assessment - the application that allows students to choose 
 ## Steps to use this tool
 
 1. ### Setup
-   1. When you first open the tool you will see two tabs in the sidebar: **Home** and **Course Setup**
-   2. Go to the **Course Setup** page and enter assessments as they appear on your syllabus.
+   1. When you first open the tool you will see two tabs in the sidebar: **Home** and **Assessments**
+   2. Go to the **Assessments** page and enter assessments as they appear on your syllabus.
    3. For each assessment you will have to add the _default_, _minimum_ and _maximum_ weights you will accept.
    4. Add _open_ and _close_ dates for when students can enter their desired percentages.
    5. You can also add a custom welcome instruction and comment instruction for students to see.

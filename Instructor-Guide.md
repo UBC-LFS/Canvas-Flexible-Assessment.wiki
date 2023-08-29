@@ -87,5 +87,5 @@ The Flexible Assessment approach is based on research done by Candice Rideout th
 * No, disabling Flexible Assessment from Canvas will have no impact on Flexible Assessment. If you re-enable it, your setup and any student choices will still be there.
 
 ### Why is the Total grade in Canvas Gradebook different from the Default Total in Flexible Assessment?
-* Canvas Flexible Assessment uses the default assessment weight to calculate the default total. If you are hiding Assignment Group Weights in Canvas, you will have to turn off that setting so Canvas gradebook calculates the total grade using assessment group weights as well.
+* Flexible Assessment uses the default assessment weights to calculate the default total. If you are hiding Assignment Group Weights in Canvas, unhide them so Canvas gradebook calculates the total grade properly with the assessment group weights.
 ![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/7cd9ae9d-d359-4411-b790-e372f2d0f4c5)

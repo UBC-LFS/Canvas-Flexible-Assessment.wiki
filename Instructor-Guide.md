@@ -10,6 +10,7 @@ Welcome to Flexible Assessment - the application that allows students to choose 
     * [How do I change student choices after the deadline?](#how-do-i-change-student-choices-after-the-deadline)
     * [How do I enable 'Final Grade Override' in the settings on the Grades page in Canvas?](#how-do-i-enable-final-grade-override-in-the-settings-on-the-grades-page-in-canvas)
     * [If I disable Flexible Assessment from Canvas will the data inside be lost?](#if-i-disable-flexible-assessment-from-canvas-will-the-data-inside-be-lost)
+    * [Why is the Total grade in Canvas Gradebook different from the Default Total in Flexible Assessment?] (#why-is-the-total-grade-in-canvas-gradebook- different-from-the-default-total-in-flexible-assessment)
 
 ## Accessing Flexible Assessment
 1. Inside your Canvas course go to Settings > Navigation.
@@ -84,3 +85,7 @@ The Flexible Assessment approach is based on research done by Candice Rideout th
 
 ### If I disable Flexible Assessment from Canvas will the data inside be lost?
 * No, disabling Flexible Assessment from Canvas will have no impact on Flexible Assessment. If you re-enable it, your setup and any student choices will still be there.
+
+### Why is the Total grade in Canvas Gradebook different from the Default Total in Flexible Assessment?
+* Canvas Flexible Assessment uses the default assessment weight to calculate the default total. If you are hiding Assignment Group Weights in Canvas, you will have to turn off that setting so Canvas gradebook calculates the total grade using assessment group weights as well.
+![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/7cd9ae9d-d359-4411-b790-e372f2d0f4c5)

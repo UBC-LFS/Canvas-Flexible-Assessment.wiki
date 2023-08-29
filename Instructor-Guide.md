@@ -77,7 +77,7 @@ The Flexible Assessment approach is based on research done by Candice Rideout th
 ## FAQ
 ### How do I change student choices after the deadline?
 * Under **Student Choices**, you can click that student's name and there you will be able to input updated choices.
-![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/552b8895-f286-46df-ad64-28e8e72e5cf1)
+![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/fca9e898-6364-4e85-a462-9a66e70b8461)
 
 ### How do I enable 'Final Grade Override' in the settings on the Grades page in Canvas?
 * Please see [Final Grades](#final-grades) step 2.

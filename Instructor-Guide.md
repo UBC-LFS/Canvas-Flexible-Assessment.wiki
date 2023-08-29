@@ -6,6 +6,8 @@ Welcome to Flexible Assessment - the application that allows students to choose 
     * [Setup](#setup)
     * [Review](#review)
     * [Final Grades](#final-grades)
+* [FAQ](#FAQ)
+    * [How do I change student choices after the deadline?](#how-do-i-change-student-choices-after-the-deadline?)
 
 ## Accessing Flexible Assessment
 1. Inside your Canvas course go to Settings > Navigation.
@@ -65,3 +67,9 @@ Welcome to Flexible Assessment - the application that allows students to choose 
 ![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/4c41c5f3-4077-4b0d-9746-637b02fd1d9d)
 
 The Flexible Assessment approach is based on research done by Candice Rideout that you can read [here](https://doi.org/10.1080/02602938.2017.1294144). Please contact [it@landfood.ubc.ca](mailto:%20it@landfood.ubc.ca) for more information.
+
+
+## FAQ
+### How do I change student choices after the deadline?
+* Under **Student Choices**, you can click that student's name and there you will be able to input updated choices.
+![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/552b8895-f286-46df-ad64-28e8e72e5cf1)

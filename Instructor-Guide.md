@@ -8,8 +8,8 @@ Welcome to Flexible Assessment - the application that allows students to choose 
     * [Final Grades](#final-grades)
 * [FAQ](#FAQ)
     * [How do I change student choices after the deadline?](#how-do-i-change-student-choices-after-the-deadline)
-    * [How do I enable 'Final Grade Override' in the settings on the Grades page in Canvas](#how-do-i-enable-final-grade-override-in-the-settings-on-the-grades-page-in-canvas)
-    * [If I disable Flexible Assessment from Canvas will the data inside be lost](#if-i-disable-flexible-assessment-from-canvas-will-the-data-inside-be-lost)
+    * [How do I enable 'Final Grade Override' in the settings on the Grades page in Canvas?](#how-do-i-enable-final-grade-override-in-the-settings-on-the-grades-page-in-canvas)
+    * [If I disable Flexible Assessment from Canvas will the data inside be lost?](#if-i-disable-flexible-assessment-from-canvas-will-the-data-inside-be-lost)
 
 ## Accessing Flexible Assessment
 1. Inside your Canvas course go to Settings > Navigation.
@@ -76,7 +76,7 @@ The Flexible Assessment approach is based on research done by Candice Rideout th
 * Under **Student Choices**, you can click that student's name and there you will be able to input updated choices.
 ![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/552b8895-f286-46df-ad64-28e8e72e5cf1)
 
-### How do I enable 'Final Grade Override' in the settings on the Grades page in Canvas
+### How do I enable 'Final Grade Override' in the settings on the Grades page in Canvas?
 * Please see [Final Grades](#final-grades) step 2.
 
 ### If I disable Flexible Assessment from Canvas will the data inside be lost?

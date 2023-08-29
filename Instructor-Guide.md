@@ -10,7 +10,7 @@ Welcome to Flexible Assessment - the application that allows students to choose 
     * [How do I change student choices after the deadline?](#how-do-i-change-student-choices-after-the-deadline)
     * [How do I enable 'Final Grade Override' in the settings on the Grades page in Canvas?](#how-do-i-enable-final-grade-override-in-the-settings-on-the-grades-page-in-canvas)
     * [If I disable Flexible Assessment from Canvas will the data inside be lost?](#if-i-disable-flexible-assessment-from-canvas-will-the-data-inside-be-lost)
-    * [Why is the Total grade in Canvas Gradebook different from the Default Total in Flexible Assessment?] (#why-is-the-total-grade-in-canvas-gradebook- different-from-the-default-total-in-flexible-assessment)
+    * [Why is the Total grade in Canvas Gradebook different from the Default Total in Flexible Assessment?](#why-is-the-total-grade-in-canvas-gradebook-different-from-the-default-total-in-flexible-assessment)
 
 ## Accessing Flexible Assessment
 1. Inside your Canvas course go to Settings > Navigation.

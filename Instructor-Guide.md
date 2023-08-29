@@ -37,9 +37,11 @@ Welcome to Flexible Assessment - the application that allows students to choose 
    6. Clicking Save completes the setup. 
    7. On the sidebar you will now see four tabs: **Home**, **Assessments**, **Student Choices**, and **Final Grades**. You can view/edit your chosen assessments and availability dates under **Assessments**.
 
-![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/cd2478ed-c746-4cfd-bdbd-011b42872968)
+![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/5f96fa48-053a-4250-a4c0-49c6bed90c99)
 
-![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/3c750aa3-142d-4a00-a817-f9ad8eba5646)
+
+![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/c2ea3bfe-90c9-42ca-8631-74b5e28745c4)
+
 
 
 2. ### Review
@@ -47,7 +49,8 @@ Welcome to Flexible Assessment - the application that allows students to choose 
    2. Students who do not enter desired percentages will use the default values.
    3. You can click on a student's name to manually update their desired percentages at any time.
 
-![image](https://user-images.githubusercontent.com/122059045/232550166-00f0a137-52df-446a-ba1a-dadb40880699.png)
+![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/5c4ed8ec-fdb0-4d37-9e1b-179e43c8f1de)
+
 
 ![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/d39af384-e1af-440a-9d49-d34376619baf)
 
@@ -62,11 +65,11 @@ Welcome to Flexible Assessment - the application that allows students to choose 
 
    3. After all assessments have been graded, go to the **Final Grades** page and match your Assignment Groups on Canvas to your assessments in the app. This informs the app which assessments are being graded.
 
-![image](https://user-images.githubusercontent.com/122059045/232553128-3fe0fe5c-92a5-44f0-a916-9f10936317a9.png)
+![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/1060363b-db33-4d6a-8132-840a86767830)
 
    4. You can view a summary of final grades for the students and submit these grades to Canvas and/or export it as a CSV.
 
-![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/4c41c5f3-4077-4b0d-9746-637b02fd1d9d)
+![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/843e296c-e081-4abd-90c3-e73a58aaae0b)
 
 The Flexible Assessment approach is based on research done by Candice Rideout that you can read [here](https://doi.org/10.1080/02602938.2017.1294144). Please contact [it@landfood.ubc.ca](mailto:%20it@landfood.ubc.ca) for more information.
 

@@ -7,7 +7,7 @@ Welcome to Flexible Assessment - the application that allows students to choose 
     * [Review](#review)
     * [Final Grades](#final-grades)
 * [FAQ](#FAQ)
-    * [How do I change student choices after the deadline?](#how-do-i-change-student-choices-after-the-deadline?)
+    * [How do I change student choices after the deadline?](#how-do-i-change-student-choices-after-the-deadline)
 
 ## Accessing Flexible Assessment
 1. Inside your Canvas course go to Settings > Navigation.

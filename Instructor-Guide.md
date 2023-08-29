@@ -9,6 +9,7 @@ Welcome to Flexible Assessment - the application that allows students to choose 
 * [FAQ](#FAQ)
     * [How do I change student choices after the deadline?](#how-do-i-change-student-choices-after-the-deadline)
     * [How do I enable 'Final Grade Override' in the settings on the Grades page in Canvas](#how-do-i-enable-final-grade-override-in-the-settings-on-the-grades-page-in-canvas)
+    * [If I disable Flexible Assessment from Canvas will the data inside be lost](#if-i-disable-flexible-assessment-from-canvas-will-the-data-inside-be-lost)
 
 ## Accessing Flexible Assessment
 1. Inside your Canvas course go to Settings > Navigation.
@@ -77,3 +78,6 @@ The Flexible Assessment approach is based on research done by Candice Rideout th
 
 ### How do I enable 'Final Grade Override' in the settings on the Grades page in Canvas
 * Please see [Final Grades](#final-grades) step 2.
+
+### If I disable Flexible Assessment from Canvas will the data inside be lost?
+* No, disabling Flexible Assessment from Canvas will have no impact on Flexible Assessment. If you re-enable it, your setup and any student choices will still be there.

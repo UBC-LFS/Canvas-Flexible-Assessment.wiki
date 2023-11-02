@@ -427,6 +427,21 @@ You may have to add the path to your CA bundle for Apache depending on your envi
 ```
 Append `export REQUESTS_CA_BUNDLE=<path_to_bundle>` to the file.
 
+### Environment variables not detected on local version
+
+If the environment variables on your local machine are not detected (e.g. you receive errors that envvars such as DB_NAME are not defined), you may need to load them with the following:
+
+First navigate to the location of your environment variables file (usually .env) the run the following:
+```
+~$ set -a
+~$ source .env
+~$ set +a
+```
+This should add them to the environment variables and you can check that they are active using the following command
+```
+~$ printenv
+```
+
 ### Running without Apache
 
 To run the Django application without Apache, we can make use of `runserver_plus` from the `django-extensions` library.

@@ -472,6 +472,21 @@ Unit tests: Some pages include calls to the Canvas api and therefore you must ha
     @mock_classes.use_mock_canvas()
     def test_setup_course(self, mocked_flex_canvas_instance):
 ```
+If you plan to add any canvas objects or their respective methods, you can override these in the mock_classes.py file. By writing methods for Mockcanvas, you can have it return user-defined objects that mimic the behaviour of Canvas object. You should refer to the Canvas API documentation to ensure that they meet the requirements for inputs and outputs so that all locally run unit tests pass and it remains functional in production as well. An example of this using Calendar Events is as follows:
+```
+class MockCalendarEvent(object):
+    def __init__(self, dict):
+        self.id = 12345
+        self.title = dict['title']
+        self.start_at = dict['start_at']
+        self.end_at = dict['end_at']
+
+    def edit(self, dict):
+        return self
+```
+Here, the initialization takes a dictionary as an argument like the actual Canvas object. Additionally it outputs a MockCalendarEvent object when the edit method is called, similar to how the actual object returns a CalendarEvent object as per the documentation. (https://canvas.instructure.com/doc/api/calendar_events.html#method.calendar_events_api.update)
+
+
 Notice how we added mock_flex_canvas as a parameter in the test function. How this works is we targeted ``` FlexCanvas inside instructor.views ``` now whenever FlexCanvas is called inside instructor.views, it gets replaced by MockFlexCanvas which we can modify to return whatever we want. View the documentation here: https://docs.python.org/3/library/unittest.mock.html
 
 

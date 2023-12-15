@@ -38,7 +38,7 @@ Welcome to Flexible Assessment - the application that allows students to choose 
    6. Clicking Save completes the setup. 
    7. On the sidebar you will now see four tabs: **Home**, **Assessments**, **Student Choices**, and **Final Grades**. You can view/edit your chosen assessments and availability dates under **Assessments**.
 
-![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/5f96fa48-053a-4250-a4c0-49c6bed90c99)
+![image](images/instructor_assessment_form.png)
 
 
 ![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/c2ea3bfe-90c9-42ca-8631-74b5e28745c4)

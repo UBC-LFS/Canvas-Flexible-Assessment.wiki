@@ -43,7 +43,7 @@ Welcome to Flexible Assessment - the application that allows students to choose 
 
 ![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/c2ea3bfe-90c9-42ca-8631-74b5e28745c4)
 
-
+#### Calendar
 
 2. ### Review
    1. Your students enter their desired percentages and comments that you can review on the **Student Choices** page as the term progresses.

@@ -44,6 +44,7 @@ Welcome to Flexible Assessment - the application that allows students to choose 
 ![image](https://github.com/UBC-LFS/Canvas-Flexible-Assessment/assets/122059045/c2ea3bfe-90c9-42ca-8631-74b5e28745c4)
 
 #### Calendar
+Once you have saved the changes to the setup, Flexible Assessment will automatically produce a Canvas Calendar Event that will appear in all the students' calendars to show them when the close dat is for changing their desired percentages. When you change the date, in Flexible Assessment, the calendar will automatically update itself and if the Canvas Calendar entry is altered for any reason the change will be detected the next time you access the Assessments page. It will display a pop-up window asking whether you want to change the dates in Flexible Assessment or if you want to reset the Calendar event to reflect the current settings.
 
 2. ### Review
    1. Your students enter their desired percentages and comments that you can review on the **Student Choices** page as the term progresses.

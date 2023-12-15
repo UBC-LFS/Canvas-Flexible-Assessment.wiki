@@ -4,6 +4,7 @@ Welcome to Flexible Assessment - the application that allows students to choose 
 * [Accessing Flexible Assessment](#accessing-flexible-assessment)
 * [Steps to use this tool](#steps-to-use-this-tool)
     * [Setup](#setup)
+        * [Calendar](#Calendar)
     * [Review](#review)
     * [Final Grades](#final-grades)
 * [FAQ](#FAQ)

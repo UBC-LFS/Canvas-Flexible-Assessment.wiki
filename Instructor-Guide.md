@@ -47,6 +47,10 @@ Welcome to Flexible Assessment - the application that allows students to choose 
 #### Calendar
 Once you have saved the changes to the setup, Flexible Assessment will automatically produce a Canvas Calendar Event that will appear in all the students' calendars to show them when the close date is for changing their desired percentages. When you change the date in Flexible Assessment, the calendar will automatically update itself. If the Canvas Calendar entry is altered in Canvas instead of Flexible Assessment, the change will be detected the next time you access the Assessments page. It will display a pop-up window asking whether you want to change the dates in Flexible Assessment or if you want to reset the Calendar event to reflect the current settings.
 
+![image](images/calendar_mismatch_modal.png)
+
+The "Change Calendar" option changes the Canvas Calendar Event back to what it was so that it matches the close date that has been set in Flexible Assessment. The "Change Flex Dates" option changes the close date in Flexible Assessment to what the Canvas Calendar Event has been changed to. So if the new Calendar Event date is what you want then select "Change Flex Dates". Otherwise select "Change Calendar".
+
 2. ### Review
    1. Your students enter their desired percentages and comments that you can review on the **Student Choices** page as the term progresses.
    2. Students who do not enter desired percentages will use the default values.

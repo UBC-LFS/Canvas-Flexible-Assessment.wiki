@@ -489,4 +489,9 @@ Here, the initialization takes a dictionary as an argument like the actual Canva
 
 Notice how we added mock_flex_canvas as a parameter in the test function. How this works is we targeted ``` FlexCanvas inside instructor.views ``` now whenever FlexCanvas is called inside instructor.views, it gets replaced by MockFlexCanvas which we can modify to return whatever we want. View the documentation here: https://docs.python.org/3/library/unittest.mock.html
 
+With regards to testing, certain functions of the code cannot be tested locally and must be tested on the development server, examples of these are:
+* Exporting grades
+* Setting the calendar dates
+* Deleting the calendar events
+
 

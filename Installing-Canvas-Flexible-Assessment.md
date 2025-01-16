@@ -457,6 +457,11 @@ Then run the following command
 
 This method should not be used in production but it may be useful for simple testing.
 
+### Installing Chromium driver
+
+Selenium might not run initially when running tests - if this happens, the problem may be that the Chromium driver is not installed on your system.
+- To fix this, run `sudo apt install chromium-chromedriver`.
+
 ## Testing
 Make sure postgresql is activated by running ```sudo service postgresql start```. Also make sure inside settings.py you change ``` SECURE_SSL_REDIRECT = True``` to ```SECURE_SSL_REDIRECT = False``` while testing.
 

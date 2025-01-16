@@ -460,7 +460,20 @@ This method should not be used in production but it may be useful for simple tes
 ### Installing Chromium driver
 
 Selenium might not run initially when running tests - if this happens, the problem may be that the Chromium driver is not installed on your system.
-- To fix this, run `sudo apt install chromium-chromedriver`.
+- To fix this, run the following command:
+```
+~$ sudo apt install chromium-chromedriver
+```
+
+### Initially Connecting Django to the Database
+
+If you have trouble connecting to the database with the default user `postgres`, instead create a new superuser named `flexible_assessment_user` with:
+
+```
+postgres=# CREATE USER flexible_assessment_user WITH SUPERUSER PASSWORD 'your_password_here';
+```
+
+Make sure to put the username and password into the .env file under `DB_USERNAME` and `DB_PASSWORD`.
 
 ## Testing
 Make sure postgresql is activated by running ```sudo service postgresql start```. Also make sure inside settings.py you change ``` SECURE_SSL_REDIRECT = True``` to ```SECURE_SSL_REDIRECT = False``` while testing.

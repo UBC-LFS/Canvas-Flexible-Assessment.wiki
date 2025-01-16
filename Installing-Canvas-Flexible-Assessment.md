@@ -460,7 +460,7 @@ This method should not be used in production but it may be useful for simple tes
 ### Installing Chromium driver
 
 Selenium might not run initially when running tests - if this happens, the problem may be that the Chromium driver is not installed on your system.
-- To fix this, run the following command:
+To fix this, run the following command:
 ```
 ~$ sudo apt install chromium-chromedriver
 ```

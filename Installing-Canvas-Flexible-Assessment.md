@@ -62,10 +62,11 @@ postgres=# GRANT ALL PRIVILEGES ON DATABASE flexible_assessment_db TO flexible_a
 $ sudo -u postgres createuser -s -i -d -r -l -w super_user 
 $ sudo -u postgres psql -c "ALTER ROLE super_user WITH PASSWORD '<password>';"
 ```
-Create `log/info.log`
+Create `log/flexible_assessment.log`, `log/accommodations.log`
 ```
 ~/../flexible_assessment$ mkdir log
-~/../flexible_assessment$ touch log/info.log
+~/../flexible_assessment$ touch log/flexible_assessment.log
+~/../flexible_assessment$ touch log/accommodations.log
 ```
 
 Migrate the database

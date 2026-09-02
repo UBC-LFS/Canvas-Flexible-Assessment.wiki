@@ -31,7 +31,7 @@ This guide makes use of [Anaconda](https://www.anaconda.com/products/distributio
 
 ```
 ~$ cd Canvas-Flexible-Assessment
-~/Canvas-Flexible-Assessment$ conda create -n django_env python=3.9
+~/Canvas-Flexible-Assessment$ conda create -n django_env python=3.14
 ~/Canvas-Flexible-Assessment$ conda activate django_env
 ~/Canvas-Flexible-Assessment$ pip install -r requirements.txt
 ```
